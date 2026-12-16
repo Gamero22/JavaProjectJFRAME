@@ -69,4 +69,8 @@ public class MainFrame extends JFrame {
 	public JButton getbtnCloseGame() {
 		return this.btnCloseGame;
 	}
+	
+	public JPanel getPanel() {
+		return this.contentPane;
+	}
 }
