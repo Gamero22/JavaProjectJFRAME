@@ -10,6 +10,7 @@ public class Inventory extends JPanel {
 	 * Create the panel.
 	 */
 	public Inventory() {
+		setLayout(null);
 
 	}
 

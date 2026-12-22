@@ -22,7 +22,7 @@ public class Controller {
 			public void mouseClicked(MouseEvent e) {
 				mainFrame.getContentPane().setVisible(false);
 				mainFrame.setPanel(characterGui.getPanel());
-				mainFrame.setVisible(true);
+				mainFrame.getContentPane().setVisible(true);
 			}
 		});
 		
@@ -30,7 +30,7 @@ public class Controller {
 			public void mouseClicked(MouseEvent e) {
 				mainFrame.getContentPane().setVisible(false);
 				mainFrame.setPanel(loadGui.getPanel());
-				mainFrame.setVisible(true);
+				mainFrame.getContentPane().setVisible(true);
 			}
 		});
 		
@@ -38,7 +38,7 @@ public class Controller {
 			public void mouseClicked(MouseEvent e) {
 				mainFrame.getContentPane().setVisible(false);
 				mainFrame.setPanel(settingsGui);
-				mainFrame.setVisible(true);
+				mainFrame.getContentPane().setVisible(true);
 			}
 		});
 		
@@ -47,8 +47,7 @@ public class Controller {
 				
 			}
 		});
-		
-		
+
 		
 	}
 }
