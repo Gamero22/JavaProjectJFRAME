@@ -1,0 +1,65 @@
+//SchizoFennek -> Yehor
+//Gamero22 -> Jaroslav
+APIs:
+	Open5e - enemy lib API for automated enemy object Generation/usage
+	ColorMagic - Returns Color pallete Array based on Keyword(s), would automatically make ui Colors based on in-game Situation/Events
+
+Libraries:
+(under question)	JavaFX - JFrame wouldn't suffice for Project and all other variants are Overkill
+(under question)	JFrame - on second thought what we need can theoretically be achieved with JFrame, now we are testing it and if yes we would take it instead of JavaFX because its easier.
+	Jackson - json -> object converter
+	Maven - Version sync and QoL.
+
+Project idea (partially detailed):
+	A small 2d turn-based roguelite with Open5e API as main source for enemy Variety and ColorMagic API for dynamic ui design changes. 
+From Open5e the enemy infos would be fetched and than converted from json into Java objects with help of Jackson, the same applies for 
+json Arrays recived from ColorMagic. Map Generation would be made somewhat similar to C Project from last year. The game would consist of
+multiple procedural generated Levels where Player can move on tile grid map. On this map the "Event" tiles would be generated after map is
+complete to place enemies/loot/rest sites etc. Afterwards depending on current Level the UI Color pallete would Change based onLevel Keywords.
+The same logic applies to all other enconter Windows, for example Combat window/inventory/main menu. The game would Always start from main menu
+with Option to start a new game, load saved game(if avaliable) and to go into Options menu or leave the game. (Further Details would be added 
+later as ther respective topics in this document)
+
+UI:
+
+	Main menu:
+		New game button
+		   Starts a new game with new randomly generated map after Character is selected
+		Load game button
+		   Starts already saved game from where it was last saved
+		Settings button
+		   Calls Settings ui-screen
+			Settings:
+				key binds Change
+				primary ui Color pallete Change
+				(Maybe) global brightness change
+		Exit button
+		   leave program
+	Game:
+		(after new game start)
+		Character selection ui:
+			Player can choose between characters shown on screen to pick one of them as playable. After Picking the confirm popup would be called.
+			At the top of the screen would be written "Choose one Character to Play as".The left 1/4 or 1/5 of screen under that title would be the
+			list of aviliable characters to choose from whereas the remaining place to the Right of it would be used to Display Details About said Character.
+			Somwhere in the middle under all of this would be 2 Buttons, one to select Character and one to leave to main menu.
+
+		(after Character created)
+		Main game ui:
+		The game starts by generating new map for dungeon where Player finds himself. This map is displayed in the middle of the screen in tile-based pattern
+		on which different tile types differenciate between the Contents of said tile. E.g. Player is identified by green/Cyan tile or his Icon(Icon may be later
+		made to depend on chosen class) while loot is yellow/chest and enemy is red/Icon/small sprite (detalization of all of this depends on development Level).
+		
+		At the top the Name of current Location as well as specific Level/sub-Location of it would be shown.
+
+		Left to the playing field would be short summary of most important Player stats such as: hp, mp, exp/lvl and str/dex/int. Under them would be button that
+		call inventory UI where Player can equip/deequip items, use consumables and see detailed stats (crit Chance/DMG, Evasion, attack Speed and so on).
+		
+		On the Right side would be Control Buttons: save game, main menu, Settings and Exit
+
+		The free space at the Bottom can be used as Dialog box to Deliver System notifications from game, tips or info About Combat/exploring in form of chat-log
+
+		Combat ui:
+		The Approach to the Combat would be one of the following: either as separate window with both Player and enemy(s) present on screen with limited info or
+		directly on in main playing ui only with info that is requiered for Combat while detailed Infos can be Shown with specific button (both variants Need further discussion)
+
+	
